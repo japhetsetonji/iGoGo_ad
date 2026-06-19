@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Copy-Item \"C:\\\\Users\\\\japhe\\\\Documents\\\\motiondesign\\\\I go-go Logo.png\" \"C:\\\\Users\\\\japhe\\\\Documents\\\\motiondesign\\\\src\\\\assets\\\\logo\\\\i-gogo-logo.png\")",
+      "Bash(npx remotion *)",
+      "PowerShell($conns = Get-NetTCPConnection -LocalPort 5173 -State Listen -ErrorAction SilentlyContinue; if \\($conns\\) { $conns.OwningProcess | Sort-Object -Unique | ForEach-Object { try { Stop-Process -Id $_ -Force -ErrorAction Stop; \"killed $_\" } catch { \"could not kill $_\" } } } else { \"port 5173 free\" })"
+    ]
+  }
+}

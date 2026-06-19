@@ -1,0 +1,98 @@
+/* ============================================================
+ *  I-GoGo BRAND COLORS as CSS variables (web-app chrome).
+ *  These mirror src/theme.ts — keep both in sync when rebranding.
+ *  (The video itself reads colors from theme.ts, not from here,
+ *   because the CLI render does not load this stylesheet.)
+ * ============================================================ */
+:root {
+  --igogo-navy: #0d1b6e; /* primary  — character, backgrounds */
+  --igogo-red: #cc0000; /* accent   — CTA buttons, highlights */
+  --igogo-white: #ffffff; /* text, negative space */
+  --igogo-black: #000000; /* background where needed */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--igogo-black);
+  color: var(--igogo-white);
+  /* Full-bleed playback: no scrollbars, nothing around the video. */
+  overflow: hidden;
+}
+
+.page {
+  height: 100%;
+  background: var(--igogo-black);
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 28px;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -1px;
+  color: var(--igogo-white);
+}
+
+.brand-sub {
+  font-size: 14px;
+  color: var(--igogo-red);
+  font-weight: 700;
+}
+
+/* Full-viewport stage that centers the video, with a little padding all
+   around so nothing touches the screen edges. */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* The "little padding" — scales gently between phone and desktop. */
+  padding: clamp(10px, 3vmin, 32px);
+  background: var(--igogo-black);
+}
+
+/* The landscape (16:9) video, CONTAINED inside the padded stage: the whole
+   frame — every scene and all text — is always fully visible. It grows to
+   fill the available space while keeping its 16:9 ratio. */
+.player-frame {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: clamp(8px, 1.5vmin, 18px);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  background: var(--igogo-black);
+}
+
+.footnote {
+  text-align: center;
+  padding: 14px;
+  font-size: 13px;
+  color: #9aa0c0;
+}
+
+.footnote code {
+  color: var(--igogo-white);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
